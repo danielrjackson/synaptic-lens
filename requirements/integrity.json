@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "profile": "windows-x64-cpython313-cpu",
-  "resolver": "uv 0.13.9",
+  "resolver": "uv 0.13.10",
   "import_name": "synaptic_lens",
   "tests": "tests/core",
   "sha256": {
-    "pyproject.toml": "79717f85ab41e700be207825736838b54ccccc017bd0bb4821dddcfdf9ea3a69",
+    "pyproject.toml": "fdcf1eab945c768b7601e942c8749d558782fd282d26980ffeb8a8fef9ca103e",
     "requirements/windows-cpu.in": "25e10ab5164fec47dab1b832559d525e76d2d596ae5ff3960ae178c64c0d4853",
     "requirements/windows-cpu.txt": "4732b52fbc0725e54ae084253e352cdcb12af37bdf2c1c77c90bbc31a2daecba",
-    "requirements/installer.in": "c13fd5ccc33921bb99e3146340f574a59daa73cc42f3876bf0ab95df9bee416d",
-    "requirements/installer.txt": "2d8c5e60bcbba6b84f429b5674a0c870940d4869b6087c7f6783e875b7597c97",
+    "requirements/installer.in": "45c84ea129383643329eb8b3f0d8dcd3b75243d15c31c0e49f3da5d6e4ef7a01",
+    "requirements/installer.txt": "695f8de770c8c9f3d12ebcbe0e23c2f99b2a4ad2d52303834a09f57483ea89a9",
     "requirements/companion.json": "eb107c74a8a9fd3ee759deaa22ccaf65cc7f4ec4c76269f188d1fb78eba90c3a"
   }
 }

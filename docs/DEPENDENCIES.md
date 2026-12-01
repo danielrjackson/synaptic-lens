@@ -1,12 +1,16 @@
 # Current dependency environment
 
-Validated upgrade snapshot: 2026-11-16, Windows x64.
+Current pins for the maintained Windows x64 development environment.
 
 - CPython 3.15.2 (standard GIL build).
-- uv 0.13.9 is now required; the project checks this version before resolution/synchronization.
+- uv 0.13.10 is now required; the project checks this version before resolution/synchronization.
 - PyTorch 2.15.0+cu134, CUDA runtime 13.4, NumPy 2.5.5.
-- pytest 9.2.0, setuptools 84.2.1, optional huggingface-hub 2.4.0.
+- pytest 9.2.0, setuptools 84.2.1, optional huggingface-hub 2.5.0.
 - `uv.lock` records all resolved transitive versions and archive hashes.
+
+December 1 update: uv 0.13.10 includes the [Astral archive-handling fix](https://github.com/astral-sh/uv/security/advisories/GHSA-vjvj-3m3f-fgmm).
+The current lock also includes httpx2/httpcore2 2.17.0
+and PyYAML 6.0.4. The CPU dependency pins and the PyTorch/CUDA stack are unchanged.
 
 The versions were resolved from PyPI and the official PyTorch CUDA 13.4 index.
 The explicitly named PyTorch index supplies torch; ordinary dependencies resolve
@@ -17,7 +21,7 @@ The Python compatibility floor remains 3.13; `.python-version` selects the curre
 
 ## Setup
 
-Install uv 0.13.9 from its official release/package source, then run:
+Install uv 0.13.10 from its official release/package source, then run:
 
 ```powershell
 uv python install 3.15.2
@@ -53,7 +57,7 @@ Official sources: [Python](https://www.python.org/downloads/),
 [PyTorch CUDA wheels](https://download.pytorch.org/whl/cu134/torch/),
 [uv](https://docs.astral.sh/uv/), [PyPI](https://pypi.org/).
 
-## Validation receipt
+## November 16 validation receipt
 
 The fresh isolated Python 3.15.2 CUDA environment passed 136 core tests and six
 subtests, including the new CUDA trajectory parity test on the
@@ -75,7 +79,7 @@ accelerator and operating-system profiles are not covered by these locks.
 
 `requirements/windows-cpu.in` intentionally pins every direct and transitive
 runtime, test and build dependency. `windows-cpu.txt` contains archive SHA-256
-hashes from package-index metadata. `installer.txt` pins only the Windows x64 wheel of uv 0.13.9.
+hashes from package-index metadata. `installer.txt` pins only the Windows x64 wheel of uv 0.13.10.
 `integrity.json` binds the input/output bytes and LF-normalized pyproject metadata.
 Hashes establish artifact identity, not a package's safety or authorship.
 
@@ -118,7 +122,7 @@ revision whose dependency lock includes every core pin.
 ### Reviewed CPU updates
 
 Do not regenerate against unconstrained newest dependencies. Edit the intentional
-pins, assess the affected packages and then regenerate the dependency lock with uv 0.13.9:
+pins, assess the affected packages and then regenerate the dependency lock with uv 0.13.10:
 
 ```powershell
 uv pip compile requirements/windows-cpu.in --python-version 3.13 --python-platform windows --generate-hashes --no-build --no-header --no-annotate -o requirements/windows-cpu.txt
