@@ -50,7 +50,7 @@ targets with root-isolated fitting and development sets.
 
 ## Install the current CUDA environment
 
-The maintained environment uses Python 3.15.2, uv 0.13.8 and PyTorch 2.15.0
+The maintained environment uses Python 3.15.2, uv 0.13.10 and PyTorch 2.15.0
 with CUDA 13.4. The lock includes the runtime, test and optional Hub dependencies.
 See [dependencies and validation](docs/DEPENDENCIES.md) for platform requirements,
 CPU options and upgrade details.
